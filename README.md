@@ -2,9 +2,11 @@
 
 **An entanglement-equilibrium principle for the cosmological constant**
 
-![python](https://img.shields.io/badge/python-3.9%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![tests](https://img.shields.io/badge/tests-6%20passing-brightgreen)
+![python](https://img.shields.io/badge/python-3.9%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![tests](https://img.shields.io/badge/tests-6%20passing-brightgreen) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24891030.svg)](https://doi.org/10.5281/zenodo.24891030)
 
-Symbolic derivations for the paper by H. Hertault (2026).
+Symbolic derivations for the paper by H. Hertault (2026), archived on Zenodo:
+[doi:10.5281/zenodo.24891030](https://doi.org/10.5281/zenodo.24891030). Companion paper: [Closing the dark clock](https://doi.org/10.5281/zenodo.24894299)
+([code](https://github.com/hugohertault/dark-clock-closure)).
 
 📄 **Paper:** [`paper/conformal_trace_equilibrium.pdf`](paper/conformal_trace_equilibrium.pdf) (source [`paper/conformal_trace_equilibrium.tex`](paper/conformal_trace_equilibrium.tex))
 
@@ -61,6 +63,18 @@ python make_figures.py      # figures/fig1_free_energy.{pdf,png}
 | Holographic coefficient | c² = 5/2 (modular weight), 1/2 (uniform weight) | `d03` |
 | Equilibrium size | ℓ_eq²/L_dS² = 2 + 2/D | `d03` |
 | Energy functional | no stationary point with E − TS, in reference time, or in modular form | `d04` |
+
+## Citation
+
+```bibtex
+@misc{Hertault2026trace,
+  author = {Hertault, Hugo},
+  title  = {The conformal mode as the trace sector: an entanglement-equilibrium principle for the cosmological constant},
+  year   = {2026},
+  doi    = {10.5281/zenodo.24891030},
+  url    = {https://doi.org/10.5281/zenodo.24891030}
+}
+```
 
 ## Licence
 
