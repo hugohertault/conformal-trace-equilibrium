@@ -2,7 +2,7 @@
 
 **An entanglement-equilibrium principle for the cosmological constant**
 
-![python](https://img.shields.io/badge/python-3.9%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![tests](https://img.shields.io/badge/tests-6%20passing-brightgreen) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24891030.svg)](https://doi.org/10.5281/zenodo.24891030)
+![python](https://img.shields.io/badge/python-3.9%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![tests](https://img.shields.io/badge/tests-7%20passing-brightgreen) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24891030.svg)](https://doi.org/10.5281/zenodo.24891030)
 
 Symbolic derivations for the paper by H. Hertault (2026), archived on Zenodo:
 [doi:10.5281/zenodo.24891030](https://doi.org/10.5281/zenodo.24891030). Companion paper: [Closing the dark clock](https://doi.org/10.5281/zenodo.24894299)
@@ -38,6 +38,7 @@ derivations/   verified symbolic derivations (sympy); each script asserts its ow
   d04_energy_functional.py  why an energy functional (e^{D sigma} = I) fails
   d05_gr_dilatation.py      delta A - k delta V = 0 under dilatations; conformal transformation of R
   d06_dimension_four.py     sqrt(N_vol) = N_area only in D = 4
+  d07_free_energy_decomposition.py  Phi = S(rho||sigma) + K_Lambda - S(sigma): a free energy, not a relative entropy
 tests/         runs every derivation (pytest)
 figures/       figure 1 (make_figures.py)
 paper/         LaTeX source and PDF
@@ -47,7 +48,7 @@ paper/         LaTeX source and PDF
 
 ```bash
 pip install sympy numpy matplotlib pytest
-pytest -q tests/            # all six derivations
+pytest -q tests/            # all seven derivations
 python make_figures.py      # figures/fig1_free_energy.{pdf,png}
 ```
 
@@ -63,6 +64,7 @@ python make_figures.py      # figures/fig1_free_energy.{pdf,png}
 | Holographic coefficient | c² = 5/2 (modular weight), 1/2 (uniform weight) | `d03` |
 | Equilibrium size | ℓ_eq²/L_dS² = 2 + 2/D | `d03` |
 | Energy functional | no stationary point with E − TS, in reference time, or in modular form | `d04` |
+| Free-energy decomposition | Φ = S(ρ‖σ) + K_Λ − S(σ); Φ_* = −2S_*/D < 0 | `d07` |
 
 ## Citation
 

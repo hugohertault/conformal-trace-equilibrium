@@ -209,8 +209,19 @@ at fixed $\Lambda$ and fixed state.
 $\Phi$ is the dilatation component of the free conformal energy of Jacobson and Visser, divided by the temperature, with
 one change: the entropy is the actual entanglement entropy and is \emph{not} identified with $A/4G$ beforehand, and the
 gravitational term $\kappa kV$, which is blind to dilatations (Proposition~\ref{prop:blind}), is not included. This is the
-only new postulate of the paper. Since $\Phi=\Delta\langle K\rangle-\Delta S$ up to a constant, it is also the relative
-entropy to the vacuum modular state, which is non-negative and minimal in equilibrium.
+only new postulate of the paper.
+
+$\Phi$ is a free energy, not a relative entropy. Let $\sigma_\ell$ be the vacuum of the ball, $\hat K$ its normal-ordered
+modular Hamiltonian ($\langle\hat K\rangle_{\sigma}=0$), and $K_\Lambda$ the c-number contributed by the gravitating vacuum
+energy. Since $-\ln\sigma_\ell=\hat K+S(\sigma_\ell)$, for any state $\rho_\ell$ of the ball
+\[
+\Phi=S(\rho_\ell\|\sigma_\ell)+K_\Lambda-S(\sigma_\ell)
+\]
+exactly (\code{d07}). The relative entropy carries the excitations of matter and is non-negative; the last two terms are
+properties of the vacuum, the gravitating vacuum energy and the area-law entanglement, and they are what the equilibrium
+balances. A c-number in $K$ leaves the state unchanged and drops out of the relative entropy, so relative entropy alone
+cannot see $\Lambda$: the principle uses $K$ as $2\pi$ times the gravitating Killing energy of the diamond, as in the first
+law of causal diamonds~\cite{JacobsonVisser2019}. At the equilibrium of Theorem~\ref{thm:eq}, $\Phi_*=-2S_*/D<0$.
 
 \begin{theorem}[Equilibrium]
 \label{thm:eq}
@@ -372,7 +383,8 @@ elements and of active links), and it is not fixed by this argument.
 \toprule
 \textbf{Derived} & the identification of the free direction with $\Lambda$; the invariance of the modular functional; the
 weights $(D,1,0,D-2)$; the equilibrium theorem in trace form; the decoupling of radiation; the holographic scaling of
-$\rho_\Lambda$; $I=R\ell^2/[2(D^2-1)]$ under the trace of Einstein's equation; the horizon-scale equilibrium.\\
+$\rho_\Lambda$; $I=R\ell^2/[2(D^2-1)]$ under the trace of Einstein's equation; the horizon-scale equilibrium; the
+decomposition of $\Phi$ (Sec.~\ref{sec:principle}) into a relative entropy and two vacuum terms.\\
 \textbf{Assumed} & Principle~\ref{pr:P}; a physical ultraviolet regulator (weight $D-2$ of $\Sent$); the form \eqref{eq:K} of
 the modular Hamiltonian (exact for conformal theories, leading order otherwise).\\
 \textbf{Not controlled} & order-one coefficients at the horizon scale.\\
