@@ -27,33 +27,34 @@
 \newcommand{\Sent}{S_{\rm ent}}
 \newcommand{\SBH}{S_{\rm BH}}
 \newcommand{\Tr}{T^{\mu}{}_{\mu}}
+\newcommand{\Lds}{L}
 
 \begin{document}
 \thispagestyle{empty}
-{\noindent\LARGE\bfseries The conformal mode as the trace sector:\\ an entanglement-equilibrium principle for the cosmological constant\par}\vspace{1.1em}
+{\noindent\LARGE\bfseries The conformal mode as the trace sector:\\ a conditional trace relation for causal diamonds\\ under homogeneous dilatations\par}\vspace{1.1em}
 {\noindent\large Hugo Hertault\par}\vspace{0.3em}
 {\noindent\small\itshape Independent researcher\par}\vspace{1.2em}
 {\let\thefootnote\relax\footnotetext{\scriptsize E-mail: hugohertault@yahoo.fr}}
 
 \noindent\textbf{Abstract.}
-Thermodynamic derivations of Einstein's equation (Jacobson 1995, 2016) fix its trace-free part and leave one quantity
-undetermined: a constant $\Lambda$, which is the zero mode of the conformal factor $\sigma$ of the metric,
-$g_{\mu\nu}=e^{2\sigma}\hat g_{\mu\nu}$. General relativity is blind to this direction: under a homogeneous dilatation of a
-small causal diamond the gravitational part of the first law of causal diamonds vanishes identically. We ask what an
-entanglement equilibrium can say about it, and we answer with one principle: the conformal mode of a diamond extremises
-its \emph{modular} free energy $\Phi=\langle K\rangle-\Sent$, a dimensionless quantity in which the normalisation of time
-cancels. Using the modular Hamiltonian of a ball (Hislop--Longo, Casini--Huerta--Myers) and the conformal weights of each
-ingredient, we prove that the equilibrium is
-$(D-2)\,\Sent=\tfrac{2\pi\ell V}{D+1}\,(-\Tr)$: the area-law entanglement balances the trace of the stress tensor,
-weighted by the modular weight of the diamond. Four consequences follow. (i) Radiation drops out exactly, because it is
-traceless. (ii) The holographic scaling $\rho_\Lambda\propto1/(G\ell^2)$ is an output, not an input. (iii) Combined with the
-trace of Einstein's equation, the entanglement saturation $I=\Sent/\SBH$ of a diamond equals $R\ell^2/[2(D^2-1)]$
-($R\ell^2/30$ in four dimensions). (iv) The equilibrium exists only for diamonds of the size of the cosmological horizon,
-$\ell_{\rm eq}^2=(2+2/D)L_{\rm dS}^2$: the principle fixes $\Lambda$ per horizon, it is not a pointwise law for $\sigma$.
-In terms of the conformal mode the relation reads $e^{2\sigma}=I$. We show that the alternative relation
-$e^{D\sigma}=I$, which follows from an energy functional, depends on the choice of time and on a non-thermodynamic sign,
-and does not survive in the invariant formulation. Order-one coefficients are not controlled at the horizon scale; the
-scalings and the trace structure are. All symbolic derivations are public.
+Thermodynamic derivations of Einstein's equation (Jacobson 1995, 2016) fix its trace-free part and leave the cosmological
+constant $\Lambda$ as an integration constant. A homogeneous dilatation of the metric, $g_{\mu\nu}=e^{2\sigma}\hat g_{\mu\nu}$,
+probes the trace of the field equations, and at fixed $\Lambda$ it leaves the space of solutions. We ask which combination of
+$\Lambda$ and the radius $\ell$ of a causal diamond is constrained if an effective functional is required to be stationary
+along this direction. The functional, $\Phi=\langle K\rangle-\Sent$, combines energies weighted by the conformal Killing field
+of the diamond, including a vacuum term $K_\Lambda=2\pi\rho_\Lambda V_\zeta$ that we postulate, with an area contribution
+$\Sent=I\,A/4G$ to the entanglement entropy. For a perfect fluid transported adiabatically, the derivative of the weighted
+energy is proportional to the trace of the stress tensor, so that a classical radiation fluid does not contribute; this
+cancellation does not hold if the ball is enlarged in a fixed state. In the flat-ball approximation the stationarity
+condition is $(D-2)\,\Sent=\tfrac{2\pi\ell V}{D+1}\,(-\Tr)$. For a pure vacuum with positive energy density and an exact
+area law the stationary point is unique and is a minimum; a dust component adds a second stationary point. With the trace
+of Einstein's equation, $I=R\ell^2/[2(D^2-1)]$, that is $I=\tfrac{2}{15}\Lambda\ell^2$ for the vacuum in four dimensions.
+The relation constrains the dimensionless product $\Lambda\ell^2$ only: it is invariant under
+$(\Lambda,\ell)\to(\Lambda/b^2,b\ell)$, and it does not determine $\Lambda$ without an independent length or an independent
+law for $I$. Its extrapolation to $I=1$ reaches the curvature scale, where the flat-ball approximation fails. On the exact
+de Sitter geometry in four dimensions, two variations that agree for small diamonds place the $I=1$ stationary point at
+$\ell=0.956\,L$ and $\ell=0.877\,L$, where $L$ is the de Sitter radius; neither puts it on the horizon. The symbolic and
+numerical checks are publicly available.
 
 \vspace{0.6em}
 \noindent\textbf{Keywords:} conformal mode, entanglement equilibrium, causal diamonds, modular Hamiltonian, cosmological
@@ -62,6 +63,7 @@ constant, unimodular gravity
 
 %=====================================================================
 \section{Introduction}
+\label{sec:intro}
 %=====================================================================
 
 Jacobson showed that the Einstein equation follows from the Clausius relation $\delta Q=T\,\dd S$ on all local Rindler
@@ -69,34 +71,47 @@ horizons, with $S$ proportional to area~\cite{Jacobson1995}, and later that it f
 entanglement entropy of small causal diamonds in the vacuum at fixed volume~\cite{Jacobson2016}. Both derivations leave the
 same quantity free: a cosmological constant that appears as an integration constant. The trace-free part of the field
 equations is fixed; the trace is fixed only up to this constant. This is the structure of unimodular
-gravity~\cite{HT1989,Unruh1989}, in which the volume form $\sqrt{-g}$ is non-dynamical and $\Lambda$ is conjugate to the
-four-volume.
+gravity. In the formulation of Henneaux and Teitelboim~\cite{HT1989,Unruh1989}, $\Lambda$ is an integration constant
+conjugate to a variable whose variation measures a four-volume.
 
-The undetermined direction is the zero mode of the conformal factor. Writing $g_{\mu\nu}=e^{2\sigma}\hat g_{\mu\nu}$, the
-variation of the action with respect to $\sigma$ is the trace of the field equations. A principle that fixes $\sigma$
-beyond general relativity must therefore be a principle for the trace, that is for $\Lambda$; otherwise it
-over-determines the Einstein equation.
+A conformal variation of the metric probes the trace. Writing $g_{\mu\nu}=e^{2\sigma}\hat g_{\mu\nu}$, the variation of the
+action with respect to $\sigma$ is the trace of the field equations. This does not make $\Lambda$ the constant mode of
+$\sigma$. If $g$ solves the vacuum equation with $\Lambda\neq0$ and $b$ is a constant, the Einstein tensor $G_{\mu\nu}$ of
+$b^2g$ is that of $g$, while $\Lambda g_{\mu\nu}$ is multiplied by $b^2$: the metric $b^2g$ solves the vacuum equation with
+$\Lambda/b^2$. At fixed $\Lambda$ a homothety therefore leaves the space of solutions. It is an off-shell direction,
+along which the trace-free part of the vacuum equations remains satisfied.
 
-This paper asks a narrow question: \emph{can an entanglement equilibrium fix the trace?} We answer it with one principle,
-stated in Sec.~\ref{sec:principle}, and we derive its consequences. The derivation is organised so that every step is
-either a theorem, a standard result with a reference, or the principle itself. The main result is summarised below.
+This paper asks a narrow question: \emph{which combination of $\Lambda$ and the radius of a causal diamond is constrained
+if an effective functional is required to be stationary along this direction?} The functional and the family of
+configurations along which it is varied are postulated, not derived from a gravitational action. The interest of the
+exercise is to show what follows from the postulate, and on which of its ingredients each consequence depends. The result is
+summarised below.
 
-\begin{tcolorbox}[title=Main result]
-For a small causal diamond of radius $\ell$ and homogeneous conformal mode, the stationarity of the modular free energy
-$\Phi=\langle K\rangle-\Sent$ under dilatations is equivalent to
+\begin{tcolorbox}[title=Summary]
+\textbf{Hypotheses.} (H1) The functional $\Phi=\langle K\rangle-\Sent$ contains a vacuum term
+$K_\Lambda=2\pi\rho_\Lambda V_\zeta$ with $\rho_\Lambda$ fixed. (H2) Matter is a perfect fluid transported adiabatically
+under the dilatation. (H3) $\Sent=I\,A/4G$ with $I$ constant (pure area law). (H4) Flat-ball approximation.
+
+\textbf{Result.} $\Phi$ is stationary under homogeneous dilatations if and only if
 \[
-(D-2)\,\Sent=\frac{2\pi\ell V}{D+1}\,\bigl(-\Tr\bigr).
+(D-2)\,\Sent=\frac{2\pi\ell V}{D+1}\,\bigl(-\Tr\bigr),\qquad\text{and, with Einstein's trace equation,}\qquad
+I=\frac{R\,\ell^2}{2(D^2-1)} .
 \]
-With $\Sent=I\,A/4G$ and the trace of Einstein's equation, $I=R\ell^2/[2(D^2-1)]$. Radiation drops out, the
-holographic scaling of $\rho_\Lambda$ follows, and the equilibrium sits at the horizon scale,
-$\ell_{\rm eq}^2=(2+2/D)L_{\rm dS}^2$. In terms of the conformal mode: $e^{2\sigma}=I$.
+For the vacuum in four dimensions, $I=\tfrac{2}{15}\Lambda\ell^2=\tfrac25(\ell/\Lds)^2$. Only the product $\Lambda\ell^2$ is
+constrained. At $I=1$ the stationary radius is of the order of the de Sitter radius $\Lds$, where (H4) fails and the result
+depends on the variation chosen.
 \end{tcolorbox}
 
-Section~\ref{sec:free} establishes what is undetermined. Section~\ref{sec:ingredients} collects the ingredients and their
-conformal weights. Section~\ref{sec:principle} states the principle and proves the equilibrium theorem.
-Section~\ref{sec:consequences} derives the consequences. Section~\ref{sec:energy} explains why an energy functional is not
-the right variational object. Section~\ref{sec:d4} records a remark on four dimensions, and Sec.~\ref{sec:status} lists
-what is derived, what is assumed and what is not controlled.
+Section~\ref{sec:free} recalls what the thermodynamic derivations leave undetermined. Section~\ref{sec:ingredients}
+defines the family of configurations and the three ingredients of the functional. Section~\ref{sec:principle} states the
+principle and proves the stationarity theorem. Section~\ref{sec:consequences} derives the consequences, including the
+test on the exact de Sitter geometry. Section~\ref{sec:energy} explains why an energy functional is not a suitable
+variational object. Section~\ref{sec:d4} records a remark on four dimensions, and Sec.~\ref{sec:status} lists what is
+derived, what is assumed and what is not controlled.
+
+Units are $c=\hbar=1$. The cosmological constant is written $\Lambda=8\pi G\rho_\Lambda$, so that $\Lambda$ has dimension
+of inverse length squared; $\Tr$ denotes the trace of the total stress tensor, vacuum included, and $T_{\rm m}$ the trace
+without the vacuum.
 
 %=====================================================================
 \section{What thermodynamic derivations leave undetermined}
@@ -115,11 +130,16 @@ Visser~\cite{JacobsonVisser2019} derived the first law of causal diamonds,
 \delta H_{\rm m}=\frac{1}{8\pi G}\bigl(-\kappa\,\delta A+\kappa k\,\delta V-V_\zeta\,\delta\Lambda\bigr),
 \label{eq:firstlaw}
 \end{equation}
-where $k$ is the mean curvature of the edge and $V_\zeta=\int_\Sigma|\zeta|\,\dd V$ is the volume weighted by the norm of the
-conformal Killing vector $\zeta$, and the Smarr formula $(D-2)\kappa A=(D-1)\kappa kV+2V_\zeta\Lambda$. They also showed that
-the fixed-volume condition can be dropped: the free conformal energy is stationary at fixed $\Lambda$ with the volume free.
+where $\kappa$ is the surface gravity, $k$ is the mean curvature of the edge and $V_\zeta=\int_\Sigma|\zeta|\,\dd V$ is the
+volume weighted by the norm of the conformal Killing vector $\zeta$, together with the Smarr formula
+$(D-2)\kappa A=(D-1)\kappa kV+2V_\zeta\Lambda$. They also recast the first law as the stationarity of a free conformal energy
+at fixed $\Lambda$, with the volume left free. Two features of Eq.~\eqref{eq:firstlaw} matter here. First, the cosmological
+constant enters through $V_\zeta\,\delta\Lambda$: the metric variation has already been separated, and at fixed $\Lambda$
+this term vanishes whatever happens to the volume. Second, the thermodynamic reading of the gravitational first law
+assigns to the diamond the negative temperature $T=-\kappa/2\pi$, whereas the vacuum state restricted to the diamond is
+thermal with respect to $\zeta$ at the positive temperature $T_{\rm H}=\kappa/2\pi$~\cite{JacobsonVisser2019}.
 
-\begin{proposition}[General relativity is blind to dilatations]
+\begin{proposition}[Cancellation of the area and volume variations for a flat ball]
 \label{prop:blind}
 In flat space, $k=(D-2)/\ell$. Under a homogeneous dilatation $\sigma\to\sigma+\delta\sigma$,
 $\delta A=(D-2)A\,\delta\sigma$ and $\delta V=(D-1)V\,\delta\sigma$, so that $\delta A-k\,\delta V=0$ identically.
@@ -128,218 +148,405 @@ $\delta A=(D-2)A\,\delta\sigma$ and $\delta V=(D-1)V\,\delta\sigma$, so that $\d
 $(D-1)V/\ell=A$ for a ball, so $k\,\delta V=(D-2)A\,\delta\sigma=\delta A$ (\code{derivations/d05}).
 \end{proof}
 
-The gravitational part of the first law does not see a pure rescaling, and the Smarr formula is an identity of the
-maximally symmetric diamonds. The local value of $\sigma$ is fixed by the Einstein equation once $\Lambda$ is given; what is
-not fixed is $\Lambda$. In unimodular language, $e^{D\sigma}=\sqrt{-g}/\sqrt{-\hat g}$ is the volume form that unimodular
-gravity freezes by decree. The rest of this paper asks whether entanglement can fix it instead.
+The geometric part of the first law vanishes for a pure rescaling of a flat ball. This is a statement about the
+combination $\delta A-k\,\delta V$; it does not remove any other contribution, and it does not by itself single out
+$\Lambda$. In curved space, changing the radius of the ball in a fixed geometry and dilating the metric, which changes
+$\Lambda$ if the equations of motion are kept, are two different variations~\cite{JacobsonVisser2019}; we return to this
+distinction in Sec.~\ref{sec:dS}. What the thermodynamic derivations leave free is the constant $\Lambda$. The rest of this
+paper examines one way of constraining it, and finds that the constraint bears on $\Lambda\ell^2$.
 
 %=====================================================================
 \section{Ingredients and their conformal weights}
 \label{sec:ingredients}
 %=====================================================================
 
-Consider a small causal diamond in $D$ spacetime dimensions, whose edge is a sphere of physical radius
-$\ell=e^{\sigma}\hat\ell$ bounding a ball of volume $V\propto e^{(D-1)\sigma}$, with $\sigma$ homogeneous on the diamond.
+\paragraph{The family of configurations.} Consider a causal diamond in $D$ spacetime dimensions whose edge is a sphere of
+radius $\ell$ bounding a ball of volume $V$. We vary it along a one-parameter family labelled by $\sigma$:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(i)] the metric on the diamond is rescaled homogeneously, $g_{\mu\nu}=e^{2\sigma}\hat g_{\mu\nu}$, so that
+$\ell=e^{\sigma}\hat\ell$, $A\propto e^{(D-2)\sigma}$ and $V\propto e^{(D-1)\sigma}$; hatted quantities refer to $\sigma=0$;
+\item[(ii)] $G$ and $\Lambda$, hence $\rho_\Lambda$, are held fixed, so that the family is off-shell (Sec.~\ref{sec:intro});
+\item[(iii)] the matter content is carried along adiabatically, as a fluid comoving with the dilatation;
+\item[(iv)] the ultraviolet cutoff is held fixed in physical units, so that the coefficient of the area law does not
+depend on $\sigma$.
+\end{itemize}
+Until Sec.~\ref{sec:dS} the ball is treated as flat: curvature corrections to $A$, $V$ and $\zeta$ are neglected, which
+requires $\ell$ to be small compared with the curvature radius.
 
-\paragraph{Modular Hamiltonian.} For a conformal field theory in the vacuum, the modular Hamiltonian of a ball is
+\paragraph{Modular Hamiltonian.} For a conformal field theory in its vacuum, the modular Hamiltonian of a ball is
 local~\cite{HislopLongo1982,CHM2011}:
 \begin{equation}
-K=2\pi\int_B\frac{\ell^2-r^2}{2\ell}\,T_{00}\,\dd V .
+K=2\pi\int_B\frac{\ell^2-r^2}{2\ell}\,T_{00}\,\dd V+{\rm const},
 \label{eq:K}
 \end{equation}
-For a general quantum field theory, Eq.~\eqref{eq:K} holds at leading order in a small diamond, where the theory is close to
-its ultraviolet fixed point; Jacobson makes the same assumption~\cite{Jacobson2016}. $K$ is dimensionless: it is the product
-$\beta E$ in which the normalisation of time cancels. This property is essential, because the energy conjugate to physical
-time and the energy conjugate to reference time differ by the lapse $e^{\sigma}$, which depends on the very variable being
-fixed.
+where the constant normalises the state. The weight $(\ell^2-r^2)/2\ell$ is the norm of $\zeta$ for $\kappa=1$. $K$ is
+dimensionless: it is the product $\beta E$ in which the normalisation of time cancels. This property is essential,
+because the energy conjugate to physical time and the energy conjugate to reference time differ by the lapse
+$e^{\sigma}$, which depends on the variable being varied.
+
+Equation~\eqref{eq:K} is a statement about the conformal vacuum. For non-conformal matter Jacobson assumes less: that the
+variation of $\langle K\rangle$ in a small ball is proportional to $\delta\langle T_{00}\rangle+\delta\langle X\rangle$, where
+$X$ is a scalar operator that can dominate at small radius~\cite{Jacobson2016,CGM2016,Speranza2016}. We do not derive
+Eq.~\eqref{eq:K} for dust. We \emph{model} matter as a classical perfect fluid and assign to each component $i$ the weighted
+energy $K_i=2\pi\int_B|\zeta|\,\rho_i\,\dd V$, which is $2\pi$ times its Killing energy for $\kappa=1$; the contribution of
+$\delta X$ is neglected. In curved space the vanishing trace of a classical radiation fluid must also be distinguished
+from the trace anomaly of a quantum conformal field, which is not included.
 
 \begin{lemma}[Ball moment]
 \label{lem:moment}
-$\int_B(\ell^2-r^2)/(2\ell)\,\dd V=V\ell/(D+1)$. For a uniform density, $K=2\pi\rho V\ell/(D+1)$.
+$V_\zeta=\int_B(\ell^2-r^2)/(2\ell)\,\dd V=V\ell/(D+1)$. For a uniform density, $K=2\pi\rho V\ell/(D+1)$.
 \end{lemma}
 \begin{proof}
 $\langle r^2\rangle_B=(D-1)\ell^2/(D+1)$ for a ball of dimension $D-1$. Verified for $D=3,\dots,7$ (\code{d01}).
 \end{proof}
 
-For the vacuum, $K_\Lambda=2\pi\rho_\Lambda V\ell/(D+1)$. This is exactly the thermodynamic-volume term
-$V_\zeta\Lambda/(8\pi G\,T)$ of Eq.~\eqref{eq:firstlaw}, so the modular and the gravitational languages agree.
+\paragraph{The vacuum term.} We include in the functional the weighted vacuum energy
+\begin{equation}
+K_\Lambda\equiv2\pi\rho_\Lambda V_\zeta=\frac{2\pi\rho_\Lambda V\ell}{D+1},
+\label{eq:KL}
+\end{equation}
+which varies along the family through $V_\zeta$ at fixed $\rho_\Lambda$. This is a postulate, and it is not the
+cosmological term of the first law~\eqref{eq:firstlaw}:
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+Object varied & Variation at fixed $\Lambda$\\
+\midrule
+cosmological term of Eq.~\eqref{eq:firstlaw} & $V_\zeta\,\delta\Lambda/8\pi G=0$\\
+term added here, $K_\Lambda=2\pi\rho_\Lambda V_\zeta$ & $\delta K_\Lambda=2\pi\rho_\Lambda\,\delta V_\zeta\neq0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Equation~\eqref{eq:KL} defines an effective functional. Deriving it from a gravitational theory would require evaluating
+the energy on the family (i)--(iv), with the geometric variations and the boundary terms included; the cancellation of
+Proposition~\ref{prop:blind} is not sufficient for that purpose.
 
-\begin{lemma}[Weights and the trace]
+\begin{lemma}[Weights]
 \label{lem:weights}
-For a perfect fluid of equation of state $w$ rescaled adiabatically, $\rho\propto e^{-(D-1)(1+w)\sigma}$, and
-$K\propto e^{[1-(D-1)w]\sigma}$. The weight is $D$ for the vacuum, $1$ for dust and $0$ for radiation. Consequently
+Let $K=2\pi\rho V\ell/(D+1)$ for a perfect fluid of equation of state $p=w\rho$. Its variation depends on the family:
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+Variation & Evolution of $\rho$ & $\dd K/\dd\sigma$\\
+\midrule
+adiabatic transport, as in (iii) & $\dd\rho/\dd\sigma=-(D-1)(\rho+p)$ & $[1-(D-1)w]\,K$\\
+ball enlarged in the same homogeneous state & $\rho$ constant & $D\,K$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Along the adiabatic family the weight is $D$ for the vacuum, $1$ for dust and $0$ for radiation, and
 \begin{equation}
 \frac{\dd K}{\dd\sigma}=\frac{2\pi\ell V}{D+1}\,\bigl(\rho-(D-1)p\bigr)=\frac{2\pi\ell V}{D+1}\,\bigl(-\Tr\bigr).
 \label{eq:ward}
 \end{equation}
 \end{lemma}
 \begin{proof}
-$K\propto\rho V\ell\propto e^{-(D-1)(1+w)\sigma}e^{(D-1)\sigma}e^{\sigma}$. Summing $[1-(D-1)w_i]\rho_i$ over components gives
-$\rho-(D-1)p=-\Tr$ (\code{d01}).
+$K\propto\rho V\ell$ with $V\ell\propto e^{D\sigma}$. Adiabatic transport gives $\rho\propto e^{-(D-1)(1+w)\sigma}$.
+Summing $[1-(D-1)w_i]\rho_i$ over components gives $\rho-(D-1)p=-\Tr$ (\code{d01}).
 \end{proof}
 
-Equation~\eqref{eq:ward} is the dilatation Ward identity: the divergence of the dilatation current is the trace. For a
-conformal field theory the trace reduces to the anomaly, which vanishes in flat space.
+Equation~\eqref{eq:ward} is the scaling identity of an adiabatically transported fluid. The two prescriptions agree for
+the vacuum and for no other equation of state: for radiation in $D=4$ the first gives zero and the second $4K$. The
+appearance of the trace, and with it the absence of radiation, is therefore a property of prescription (iii) and not of
+the dilatation alone.
 
-\paragraph{Entanglement entropy.} With a physical ultraviolet regulator, the entanglement entropy of the ball obeys an area
-law~\cite{BKLS1986,Srednicki1993}, $\Sent=\eta A+\dots$ with $A\propto e^{(D-2)\sigma}$: its weight is $D-2$. We write
+\paragraph{Entanglement entropy.} With a physical ultraviolet regulator, the entanglement entropy of the ball has the
+form $\Sent=\eta A+S_{\rm rest}$, with a leading area term~\cite{BKLS1986,Srednicki1993}. Its exact derivative along the
+family is
 \begin{equation}
-I\equiv\frac{\Sent}{\SBH}=4G\eta,\qquad \SBH=\frac{A}{4G},
+\frac{\dd\Sent}{\dd\sigma}=(D-2)\,\eta A+A\,\frac{\dd\eta}{\dd\sigma}+\frac{\dd S_{\rm rest}}{\dd\sigma}.
+\label{eq:dS}
 \end{equation}
-which is scale invariant. $I=1$ corresponds to induced gravity, where the full Bekenstein--Hawking entropy is entanglement
-entropy~\cite{Sakharov1967,Jacobson1994,SusskindUglum1994}; $I<1$ means that the entanglement is below saturation. Only the
-relative entropy and the ultraviolet-finite parts of $\Sent$ are conformally invariant. Treating the full entropy as a
-quantity of weight zero is the step that leads to the energy-based relation discussed in Sec.~\ref{sec:energy}.
+We assume a pure area law with constant coefficient, $\Sent=\eta A$ with $\dd\eta/\dd\sigma=0$ by (iv), so that the weight
+of $\Sent$ is $D-2$, and we write
+\begin{equation}
+I\equiv\frac{\Sent}{\SBH}=4G\eta,\qquad \SBH=\frac{A}{4G}.
+\end{equation}
+$I$ is the ratio of the assumed area entropy to the Bekenstein--Hawking entropy; it is constant along the family.
+$I=1$ corresponds to induced gravity, where the full Bekenstein--Hawking entropy is entanglement
+entropy~\cite{Sakharov1967,Jacobson1994,SusskindUglum1994}. Two limitations follow from Eq.~\eqref{eq:dS}. The last two terms
+are dropped while a dust term is kept in $\langle K\rangle$; this is consistent only if they are small compared with that
+term, which we assume and do not prove. And only the relative entropy and the ultraviolet-finite parts of $\Sent$ are
+conformally invariant: treating the full entropy as a quantity of weight zero is the step that leads to the energy-based
+relation discussed in Sec.~\ref{sec:energy}.
 
 %=====================================================================
-\section{The principle and the equilibrium theorem}
+\section{The principle and the stationarity theorem}
 \label{sec:principle}
 %=====================================================================
 
 \begin{principle}
 \label{pr:P}
-The conformal mode of a causal diamond extremises its modular free energy
+Along the family (i)--(iv) of Sec.~\ref{sec:ingredients}, the functional
 \begin{equation}
-\Phi(\sigma)=\langle K\rangle(\sigma)-\Sent(\sigma)
+\Phi(\sigma)=\langle K\rangle(\sigma)-\Sent(\sigma),\qquad \langle K\rangle=K_\Lambda+\sum_iK_i ,
 \label{eq:Phi}
 \end{equation}
-at fixed $\Lambda$ and fixed state.
+is stationary.
 \end{principle}
 
-$\Phi$ is the dilatation component of the free conformal energy of Jacobson and Visser, divided by the temperature, with
-one change: the entropy is the actual entanglement entropy and is \emph{not} identified with $A/4G$ beforehand, and the
-gravitational term $\kappa kV$, which is blind to dilatations (Proposition~\ref{prop:blind}), is not included. This is the
-only new postulate of the paper.
+We call $\Phi$ the modular free energy of the diamond. It resembles the free conformal energy of Jacobson and Visser
+divided by a temperature, but it is a different object, and the differences are the content of the postulate:
+(a) it contains the term $K_\Lambda$ of Eq.~\eqref{eq:KL}, which varies at fixed $\Lambda$; (b) the entropy is $I\,A/4G$
+with $I$ free, not $A/4G$; (c) the term $\kappa kV$ is not included: $\Phi$ retains the area term alone, whereas in
+Eq.~\eqref{eq:firstlaw} the variations of the two cancel for a flat ball (Proposition~\ref{prop:blind}); (d) $K$ is defined with the positive temperature $T_{\rm H}=\kappa/2\pi$ of the vacuum state,
+and the entropy enters with the sign of a free energy, $H-T_{\rm H}S$ divided by $T_{\rm H}$. With the opposite relative
+sign, $K_\Lambda+\Sent$ would have no stationary point for $\rho_\Lambda>0$.
 
-$\Phi$ is a free energy, not a relative entropy. Let $\sigma_\ell$ be the vacuum of the ball, $\hat K$ its normal-ordered
-modular Hamiltonian ($\langle\hat K\rangle_{\sigma}=0$), and $K_\Lambda$ the c-number contributed by the gravitating vacuum
-energy. Since $-\ln\sigma_\ell=\hat K+S(\sigma_\ell)$, for any state $\rho_\ell$ of the ball
-\[
-\Phi=S(\rho_\ell\|\sigma_\ell)+K_\Lambda-S(\sigma_\ell)
-\]
-exactly (\code{d07}). The relative entropy carries the excitations of matter and is non-negative; the last two terms are
-properties of the vacuum, the gravitating vacuum energy and the area-law entanglement, and they are what the equilibrium
-balances. A c-number in $K$ leaves the state unchanged and drops out of the relative entropy, so relative entropy alone
-cannot see $\Lambda$: the principle uses $K$ as $2\pi$ times the gravitating Killing energy of the diamond, as in the first
-law of causal diamonds~\cite{JacobsonVisser2019}. At the equilibrium of Theorem~\ref{thm:eq}, $\Phi_*=-2S_*/D<0$.
+\paragraph{Relation with the relative entropy.} Let $\sigma_\ell$ be the vacuum state of the ball, $\hat K$ its modular
+Hamiltonian with the vacuum value subtracted ($\langle\hat K\rangle_{\sigma_\ell}=0$), and $K_\Lambda$ a c-number. Since
+$-\ln\sigma_\ell=\hat K+S(\sigma_\ell)$, for any state $\rho_\ell$ of the ball
+\begin{equation}
+\langle\hat K\rangle_{\rho_\ell}+K_\Lambda-S(\rho_\ell)=S(\rho_\ell\|\sigma_\ell)+K_\Lambda-S(\sigma_\ell)
+\label{eq:relent}
+\end{equation}
+exactly (\code{d07}). A c-number in $K$ leaves the normalised state unchanged and drops out of the relative entropy, so the
+relative entropy cannot see $\Lambda$. The dependence of $K_\Lambda$ on $\ell$ changes the stationarity condition without
+changing the state: this is why $K_\Lambda$ has to be a physical prescription, here $2\pi$ times the Killing energy of the
+vacuum, and why it is listed as a hypothesis.
 
-\begin{theorem}[Equilibrium]
+Equation~\eqref{eq:relent} also delimits the matter term. If $S$ is the full entropy of the state and the matter is a small
+regular perturbation of the vacuum at fixed geometry, the linear variations of $\langle\hat K\rangle$ and of $S$ cancel by
+the entanglement first law, and the relative entropy is of second order (\code{d07}); no term linear in the matter energy
+survives, and the stationarity condition involves the vacuum terms only. The functional of Principle~\ref{pr:P} is in the
+opposite regime. $\Sent$ is the area term of the vacuum, and the entropy of the matter itself is not counted. This is
+appropriate for macroscopic cold matter, which is far from saturating the Bekenstein bound: a particle of mass $m$
+contributes an entropy of order one and a weighted energy of order $m\ell\gg1$. For such matter the relative entropy is
+dominated by $K_{\rm m}$, and the left-hand side of Eq.~\eqref{eq:relent} reduces to $\Phi$.
+
+\begin{theorem}[Stationarity]
 \label{thm:eq}
-For a homogeneous conformal mode, $\Phi'(\sigma)=0$ if and only if
+Under (H1)--(H4), $\Phi'(\sigma)=0$ if and only if
 \begin{equation}
 (D-2)\,\Sent=\frac{2\pi\ell V}{D+1}\,\bigl(-\Tr\bigr).
 \label{eq:theorem}
 \end{equation}
-If the vacuum dominates, the stationary point is unique and is a minimum. With $\Sent=I A/4G$,
+With $\Sent=I A/4G$,
 \begin{equation}
-I=\frac{8\pi G\,\ell^2\,(-\Tr)}{(D-2)(D^2-1)},\qquad\text{vacuum only: } I=\frac{D}{(D-2)(D^2-1)}\,8\pi G\rho_\Lambda\ell^2 .
+I=\frac{8\pi G\,\ell^2\,(-\Tr)}{(D-2)(D^2-1)},\qquad\text{vacuum only: } I=\frac{D}{(D-2)(D^2-1)}\,\Lambda\ell^2 .
 \label{eq:I}
 \end{equation}
+For a pure vacuum with positive energy density and an exact area law with constant coefficient, the stationary point is
+unique and is a strict minimum.
 \end{theorem}
 \begin{proof}
 By Lemma~\ref{lem:weights}, $\dd\langle K\rangle/\dd\sigma$ is the right-hand side of Eq.~\eqref{eq:theorem}, and
 $\dd\Sent/\dd\sigma=(D-2)\Sent$. For the vacuum alone, $\Phi=k\,e^{D\sigma}-s\,e^{(D-2)\sigma}$ with $k,s>0$, whose unique
 stationary point is $e^{2\sigma_*}=(D-2)s/(Dk)$, with
-$\Phi''(\sigma_*)=2(D-2)\,s\,e^{(D-2)\sigma_*}>0$. Equation~\eqref{eq:I} follows from $A=(D-1)V/\ell$ (\code{d02}, for
-$D=3,\dots,7$).
+$\Phi''(\sigma_*)=2(D-2)\,s\,e^{(D-2)\sigma_*}>0$ and $\Phi_*=-2S_*/D<0$. Equation~\eqref{eq:I} follows from $A=(D-1)V/\ell$
+(\code{d02}, for $D=3,\dots,7$).
 \end{proof}
 
-In four dimensions the vacuum result is $I=\tfrac{2}{15}\,8\pi G\rho_\Lambda\ell^2$, and with dust
-$I=\tfrac{4\pi}{15}G\ell^2(4\rho_\Lambda+\rho_m)$, where $4\rho_\Lambda+\rho_m$ is $-\Tr$.
+In four dimensions the vacuum result is $I=\tfrac{2}{15}\Lambda\ell^2$, and with dust
+$I=\tfrac{4\pi}{15}G\ell^2(4\rho_\Lambda+\rho_{\rm m})$, where $4\rho_\Lambda+\rho_{\rm m}$ is $-\Tr$.
+
+\begin{proposition}[Mixture]
+\label{prop:mix}
+For a vacuum, dust and radiation with weighted energies $K_\Lambda$, $K_{\rm m}$ and $K_{\rm r}$, every stationary point
+satisfies
+\begin{equation}
+\Phi''=2D\,K_\Lambda-(D-3)\,K_{\rm m},\qquad
+\Phi_*=-\frac{2}{D}\,S_*+\frac{D-1}{D}\,K_{\rm m}+K_{\rm r}.
+\end{equation}
+In $D=4$, $\Phi''=8K_\Lambda-K_{\rm m}$: a stationary point is a minimum where the vacuum term dominates and a maximum where
+$K_{\rm m}>8K_\Lambda$.
+\end{proposition}
+\begin{proof}
+Insert $(D-2)S=DK_\Lambda+K_{\rm m}$ in $\Phi''=D^2K_\Lambda+K_{\rm m}-(D-2)^2S$ and in $\Phi$ (\code{d02}).
+\end{proof}
+
+The uniqueness of Theorem~\ref{thm:eq} does not extend to the mixture. Take $D=4$ and
+$\Phi=x^4+m\,x-x^2$ with $x=e^{\sigma}$: for $m=0.01$ there is a local maximum at $x=0.0050$, in the range dominated by
+dust, and a local minimum at $x=0.7046$, where the dust term is $2.9\%$ of the vacuum term. In the range
+$K_\Lambda\ge K_{\rm m}$ there is a single stationary point, which is a minimum, if and only if $m\le(2/5)^{3/2}$.
 
 %=====================================================================
 \section{Consequences}
 \label{sec:consequences}
 %=====================================================================
 
-\subsection{Radiation drops out}
+\subsection{A radiation fluid does not contribute}
 
-Radiation has modular weight zero (Lemma~\ref{lem:weights}) and does not appear in Eq.~\eqref{eq:theorem}. The equilibrium of
-the conformal mode is insensitive to any conformal matter, exactly as the trace of Einstein's equation is. No table of
-admissible terms is needed. Dust enters with weight one, and the vacuum with weight $D$.
+Along the adiabatic family a classical radiation fluid has weight zero (Lemma~\ref{lem:weights}) and does not appear in
+Eq.~\eqref{eq:theorem}, as it does not appear in the trace of Einstein's equation. Dust enters with weight one and the
+vacuum with weight $D$. The statement is conditional on prescription (iii): if the ball is enlarged in a fixed
+homogeneous state, radiation enters with the same weight $D$ as the vacuum.
 
-\subsection{The holographic scaling is derived}
+\subsection{Only the product \texorpdfstring{$\Lambda\ell^2$}{Lambda l2} is constrained}
+\label{sec:product}
 
-For a saturated diamond ($I=1$) containing only vacuum energy, Eq.~\eqref{eq:I} gives
+For the vacuum, Eq.~\eqref{eq:I} and the de Sitter radius, $\Lambda\Lds^2=(D-1)(D-2)/2$, give
 \begin{equation}
-\rho_\Lambda=\frac{(D-2)(D^2-1)}{8\pi G\,D\,\ell^2}\quad\xrightarrow{D=4}\quad\rho_\Lambda=\frac{15}{16\pi G\ell^2}.
+I=\frac{D}{2(D+1)}\,\frac{\ell^2}{\Lds^2}\qquad\xrightarrow{D=4}\qquad
+I=\frac{2}{15}\,\Lambda\ell^2=\frac25\,\frac{\ell^2}{\Lds^2}.
+\label{eq:product}
 \end{equation}
-This is the form proposed by Cohen, Kaplan and Nelson~\cite{CKN1999} and adopted in holographic dark energy~\cite{Li2004},
-$\rho_\Lambda=3c^2/(8\pi G\ell^2)$, here with $c^2=5/2$. In those works the relation is an input; here it is the
-equilibrium condition. The coefficient depends on the weight function: replacing the modular weight of
-Eq.~\eqref{eq:K} by the uniform Bekenstein weight $2\pi\ell$ gives $c^2=1/2$ (\code{d03}). Only the scaling
-$\rho_\Lambda\propto1/(G\ell^2)$ is robust (Sec.~\ref{sec:horizon}).
+If $(\Lambda,\ell)$ satisfies this relation at a given $I$, so does $(\Lambda/b^2,b\ell)$ for every $b>0$. This
+degeneracy is the homothety of Sec.~\ref{sec:intro} and does not depend on the coefficient. The stationarity condition therefore fixes a
+dimensionless combination and never $\Lambda$ itself:
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+Additional input & Consequence of Eq.~\eqref{eq:product} in $D=4$\\
+\midrule
+$I$ and $\ell$ known independently & $\Lambda=15I/2\ell^2$: a numerical value becomes possible\\
+$I=1$, $\ell$ free & $\ell/\Lds=\sqrt{5/2}\simeq1.581$: only a ratio is fixed\\
+$\ell=\Lds$, $I$ free & $I=2/5$ for every $\Lambda>0$\\
+$I=1$ and $\ell=\Lds$ & incompatible in the flat-ball approximation\\
+\bottomrule
+\end{tabular}
+\end{center}
+Determining the absolute value of $\Lambda$ requires an input that breaks the scaling symmetry: a length fixed
+independently, a boundary condition, or a microscopic law for $I$. None is supplied here.
 
-\subsection{The missing trace equation}
+\subsection{Relation with the holographic form of the vacuum energy}
 
-Combining Eq.~\eqref{eq:I} with the trace of Einstein's equation, $R=16\pi G(-\Tr)/(D-2)$, gives
+At fixed $I$, Eq.~\eqref{eq:I} reads
+\begin{equation}
+\rho_\Lambda=\frac{(D-2)(D^2-1)}{8\pi G\,D}\,\frac{I}{\ell^2}\qquad\xrightarrow{D=4}\qquad\rho_\Lambda=\frac{15\,I}{16\pi G\ell^2},
+\end{equation}
+that is $\Lambda\sim I/\ell^2$ and $\rho_\Lambda\sim I/(G\ell^2)$. This is the form proposed by Cohen, Kaplan and
+Nelson~\cite{CKN1999} and adopted in holographic dark energy~\cite{Li2004}, $\rho_\Lambda=3c^2/(8\pi G\ell^2)$, with
+$c^2=5I/2$. In those works the relation is an input and $\ell$ is identified with a definite cosmological length; here it
+is the stationarity condition and $\ell$ is not fixed, in agreement with Sec.~\ref{sec:product}. The coefficient depends on
+the weight function: replacing the weight of Eq.~\eqref{eq:K} by the uniform Bekenstein weight $2\pi\ell$ gives
+$c^2=I/2$ (\code{d03}).
+
+\subsection{The trace form}
+
+With the cosmological constant on the left-hand side, the trace of Einstein's equation is
+$(D-2)R=2D\Lambda-16\pi G\,T_{\rm m}$. Counting the vacuum once, in the total trace
+$\Tr=T_{\rm m}-D\rho_\Lambda$, this is $R=16\pi G(-\Tr)/(D-2)$, and Eq.~\eqref{eq:I} becomes
 \begin{equation}
 I=\frac{R\,\ell^2}{2(D^2-1)}\qquad\Bigl(D=4:\ I=\frac{R\ell^2}{30}\Bigr).
 \label{eq:IR}
 \end{equation}
-The entanglement saturation of a diamond measures its scalar curvature in units of $\ell^{-2}$. The denominator
-$2(D^2-1)$ is the one that appears in Jacobson's area deficit at fixed volume,
+Under (H1)--(H4), the ratio $I$ of a stationary diamond measures its scalar curvature in units of $\ell^{-2}$. The
+denominator $2(D^2-1)$ is the one that appears in Jacobson's area deficit at fixed volume,
 $\delta A|_V/A=-\ell^2\mathcal R/[2(D^2-1)]$~\cite{Jacobson2016}, because the same moments of the ball enter both. The two
 curvatures differ, however: $\mathcal R$ is the spatial curvature at the centre, and for the vacuum $R/\mathcal R=D/(D-2)$
-(\code{d03}). Equation~\eqref{eq:IR} is therefore a structural parallel and not an identity. Its content is that
-Principle~\ref{pr:P} supplies the trace component that the thermodynamic derivations leave free: the Einstein equation
-remains consistent only with the value of the trace that the equilibrium selects, and this fixes $\Lambda$.
+(\code{d03}). Equation~\eqref{eq:IR} is therefore a structural parallel and not an identity. It is a relation between
+$I$, $R$ and $\ell$; like Eq.~\eqref{eq:product}, it is invariant under the homothety and does not select a value of the
+trace.
 
-\subsection{The equilibrium is at the horizon scale}
-\label{sec:horizon}
+\subsection{The curvature scale: a test on de Sitter space}
+\label{sec:dS}
 
-For $I=1$ the equilibrium size is $\ell_{\rm eq}^2=(D-2)(D^2-1)/(8\pi G\rho_\Lambda D)$. Compared with the de Sitter radius,
-$8\pi G\rho_\Lambda L_{\rm dS}^2=(D-1)(D-2)/2$, this is
+For $I\ll1$ the stationary radius is small compared with $\Lds$ and the flat-ball approximation is self-consistent. For
+$I$ of order one it is not: Eq.~\eqref{eq:product} with $I=1$ gives $\ell=1.581\,\Lds$ in $D=4$. The functional can be
+evaluated instead on the exact geometry (\code{d08}). On the time-symmetric slice of de Sitter space, a three-sphere of
+radius $\Lds$, a ball of geodesic radius $\Lds\theta$ has areal radius $\ell=\Lds\sin\theta$ with $0<\theta\le\pi/2$; the
+edge $\theta=\pi/2$ is the horizon of the static patch, and $\ell\le\Lds$ on the whole slice. The extrapolated radius
+$1.581\,\Lds$ lies outside this domain. The norm of the conformal Killing vector is
+$|\zeta|=\Lds(\cos u-\cos\theta)/\sin\theta$ at polar angle $u$, and with $S_0=\pi\Lds^2/G$ and
+$J(\theta)=\theta/2-\sin(2\theta)/4$,
 \begin{equation}
-\frac{\ell_{\rm eq}^2}{L_{\rm dS}^2}=2+\frac{2}{D}\qquad\bigl(=5/2\ \text{for}\ D=4\bigr).
+\frac{K_\Lambda}{S_0}=\sin^2\theta-3\cot\theta\,J(\theta),\qquad \frac{\SBH}{S_0}=\sin^2\theta ,
 \end{equation}
-For $\ell\ll\ell_{\rm eq}$, $\Phi'<0$: a small diamond is \emph{not} in conformal equilibrium, because the entropy gain of a
-dilatation always exceeds its vacuum cost, and its conformal mode is fixed by the Einstein equation
-(Fig.~\ref{fig:free}). Only diamonds of the size of the horizon equilibrate. Two consequences follow. First, the statement
-that horizons are saturation surfaces is an output of the calculation. Second, the law is infrared: it fixes
-$\Lambda\sim I/(G\ell_H^2)$ per horizon, and a pointwise relation for $\sigma(x)$ can only hold coarse-grained at the
-horizon scale.
+with $K_\Lambda/S_0\to(\ell/\Lds)^4/5$ for small balls, the flat value. Two variations can now be distinguished.
 
-\begin{figure}[t]
+\emph{A. Homothety of the metric at fixed $\theta$ and $\Lambda$.} This is the family of Sec.~\ref{sec:ingredients}.
+$K_\Lambda$ scales as $e^{4\sigma}$ and the area as $e^{2\sigma}$, and the condition $4K_\Lambda=2\Sent$ at $\sigma=0$ selects a
+ball of the reference geometry: $I_A(\theta)=2-6\cot\theta\,J/\sin^2\theta$.
+
+\emph{B. Displacement of the edge in the fixed geometry.} At fixed $\Lds$ one differentiates
+$\Phi/S_0=(1-I)\sin^2\theta-3\cot\theta\,J$ with respect to $\theta$:
+$I_B(\theta)=-\tfrac12+3J/(2\sin^3\theta\cos\theta)$. Unlike A, this family stays within a solution.
+
+Both reduce to $I=\tfrac25(\ell/\Lds)^2$ for $\ell\ll\Lds$ and both are minima within their family, but they separate at
+the curvature scale (Fig.~\ref{fig:free}b):
+\begin{center}
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{4}{c}{stationary radius $\ell/\Lds$}\\
+Variation & $I=0.01$ & $I=0.1$ & $I=0.4$ & $I=1$\\
+\midrule
+flat-ball formula, Eq.~\eqref{eq:product} & 0.158 & 0.500 & 1.000 & 1.581\\
+A. homothety at fixed $\theta$ and $\Lambda$ & 0.157 & 0.467 & 0.785 & 0.956\\
+B. edge displaced at fixed geometry & 0.156 & 0.453 & 0.730 & 0.877\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $I=1$ the conditions are $6\cos\theta\,J=\sin^3\theta$ (A) and $J=\sin^3\theta\cos\theta$ (B). At the horizon,
+$\ell=\Lds$, variation A would require $I=2$ and variation B has no stationary point for any finite $I$. A third
+possibility, a homothety that remains a solution, requires $\Lambda\propto e^{-2\sigma}$; both terms of $\Phi$ then scale as
+the area and there is no isolated stationary point along that direction.
+
+Three conclusions follow. The relation $I=\tfrac{2}{15}\Lambda\ell^2$ is controlled for weakly saturated diamonds, $I\ll1$,
+where the three rows agree. For $I=1$ the stationary radius is of the order of the curvature radius, and its value depends
+on a choice of variation that the flat analysis cannot make. And neither variation places the $I=1$ stationary point on
+the horizon: that the horizon is a saturated stationary surface is not established by this construction.
+
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=0.95\textwidth]{fig1_free_energy.pdf}
-\caption{(a) Modular free energy $\Phi/S_{\rm eq}=\tfrac{D-2}{D}x^D-x^{D-2}$, $x=\ell/\ell_{\rm eq}$, for a diamond containing
-vacuum energy and area-law entanglement. The unique minimum is at $\ell_{\rm eq}$; for $D=4$ the de Sitter radius lies at
-$\ell_{\rm eq}/\sqrt{5/2}$. (b) $\ell_{\rm eq}^2/L_{\rm dS}^2=2+2/D$, which tends to $2$ at large $D$.}
+\caption{(a) Modular free energy $\Phi/S_*=\tfrac{D-2}{D}x^D-x^{D-2}$, $x=\ell/\ell_*$, for a flat ball containing vacuum
+energy and an exact area law. The minimum at the stationary radius $\ell_*$ is unique. (b) Ratio $I$ required by
+stationarity as a function of $\ell/\Lds$ in four-dimensional de Sitter space: flat-ball formula
+$I=\tfrac25(\ell/\Lds)^2$ (dashed), homothety at fixed $\Lambda$ (A) and displacement of the edge in the fixed geometry (B).
+The dots mark $I=1$, at $\ell/\Lds=1.581$, $0.956$ and $0.877$; the slice ends at $\ell=\Lds$.}
 \label{fig:free}
 \end{figure}
 
-\paragraph{Limitation.} At $\ell\sim L_{\rm dS}$ the flat-space form \eqref{eq:K} of the modular Hamiltonian is no longer
-controlled, and the vacuum energy is no longer a small perturbation of the geometry. The order-one coefficients ($5/2$,
-$2/15$, $1/30$) are indicative. The scalings and the trace structure of Eq.~\eqref{eq:theorem} do not depend on them.
-
 \subsection{The relation for the conformal mode}
 
-In reference quantities, $\Sent=\hat s\,e^{(D-2)\sigma}$ with $\hat s=I\hat S_{\rm BH}$, and $K_\Lambda=\hat k\,e^{D\sigma}$.
-The equilibrium reads
+In reference quantities, $\Sent=I\,\hat S_{\rm BH}\,e^{(D-2)\sigma}$ and $K_\Lambda=\hat K_\Lambda\,e^{D\sigma}$, where
+$\hat S_{\rm BH}$ and $\hat K_\Lambda$ are evaluated at $\sigma=0$. In the flat-ball vacuum model the stationarity
+condition reads
 \begin{equation}
 e^{2\sigma}=I\;\frac{(D-2)\hat S_{\rm BH}}{D\hat K_\Lambda}.
+\label{eq:e2sgen}
 \end{equation}
-Choosing as reference the saturated equilibrium diamond, $D\hat K_\Lambda=(D-2)\hat S_{\rm BH}$, gives
+Let $\ell_{\rm sat}$ be the stationary radius of a diamond with $I=1$ and the same vacuum density. Then
 \begin{equation}
-\boxed{\,e^{2\sigma}=I\,}\qquad\Longleftrightarrow\qquad \frac{\sqrt{-g}}{\sqrt{-\hat g}}=e^{D\sigma}=I^{D/2}.
+\Bigl(\frac{\ell}{\ell_{\rm sat}}\Bigr)^{2}=I ,
 \label{eq:e2s}
 \end{equation}
-The exponent $2$ is the difference between the weight of the vacuum ($D$) and that of the area ($D-2$); it does not depend
-on $D$. The physical radius of a diamond is $\ell^2=I\,\ell_{\rm eq}^2$: a less entangled vacuum has a smaller equilibrium
-scale.
+a statement independent of the origin of $\sigma$. If the saturated diamond is chosen as the reference,
+$D\hat K_\Lambda=(D-2)\hat S_{\rm BH}$, Eq.~\eqref{eq:e2s} takes the form $e^{2\sigma}=I$, or
+$\sqrt{-g}/\sqrt{-\hat g}=e^{D\sigma}=I^{D/2}$. This form rests on a normalisation convention and on the extrapolation of the
+flat model to $I=1$ discussed in Sec.~\ref{sec:dS}. The exponent $2$ is the difference between the weight of the vacuum
+($D$) and that of the area ($D-2$); it does not depend on $D$. At fixed vacuum density, a smaller $I$ corresponds to a
+smaller stationary radius.
+
+\subsection{A cosmological rewriting}
+\label{sec:cosmo}
+
+In a spatially flat Friedmann universe in $D=4$, $R=6(\dot H+2H^2)$. Substituting $\ell=1/H$ in Eq.~\eqref{eq:IR} gives the
+identity
+\begin{equation}
+I=\frac25+\frac{\dot H}{5H^2}=\frac{1-3w_{\rm tot}}{10},
+\label{eq:cosmo}
+\end{equation}
+where $w_{\rm tot}$ is the ratio of total pressure to total density, vacuum included: $I=0$ for radiation, $0.1$ for dust
+and $0.4$ for de Sitter space. Three remarks limit its meaning. A Hubble-sized region is outside the domain in which
+Eq.~\eqref{eq:IR} is controlled (Sec.~\ref{sec:dS}), and its diamond is not that of a static geometry. Given Einstein's
+equations, Eq.~\eqref{eq:cosmo} is a rewriting of $w_{\rm tot}$ and not a test: any expansion history defines a function
+$I(t)$. And a constant $I$ requires a constant $w_{\rm tot}$, which does not determine the density of each component
+separately; a statement about the evolution of $\Lambda$ would need a partition of the sources and their conservation
+laws. An empirical test requires an independent law for $I(t)$, which this paper does not provide.
+
+The same caution applies to the link with the mimetic construction of Ref.~\cite{darkclock}, in which the potential
+$V(\varphi)$ evolves and exchanges energy with the dust component, whereas $\Lambda$ is held fixed here along the family.
+Passing from a stationarity condition in configuration space to an evolution law for $I(t)$ or for $V(\varphi)$ is an
+additional hypothesis. It is examined in a companion paper~\cite{paperII}.
 
 %=====================================================================
-\section{Why an energy functional fails}
+\section{Why an energy functional is not suitable}
 \label{sec:energy}
 %=====================================================================
 
 A relation of the form $e^{D\sigma}=I$ can be obtained from the energy functional
 \begin{equation}
-F_E(\sigma)=\rho_\Lambda V e^{(D-1)\sigma}+\frac{S}{2\pi\ell}\,e^{-\sigma},
+F_E(\sigma)=\rho_\Lambda \hat V e^{(D-1)\sigma}+\frac{S}{2\pi\hat\ell}\,e^{-\sigma},
 \end{equation}
 in which the second term is the Bekenstein energy~\cite{Casini2008} of an entropy $S$ of weight zero, measured in physical
-time. Its stationary point is $e^{D\sigma}=S/[2\pi\ell V\rho_\Lambda(D-1)]$.
+time, and $\hat V$, $\hat\ell$ are reference quantities. Its stationary point is
+$e^{D\sigma}=S/[2\pi\hat\ell\hat V\rho_\Lambda(D-1)]$.
 
 \begin{proposition}
 \label{prop:energy}
@@ -351,9 +558,9 @@ $K-S$ with $S$ of weight zero, there is no stationary point.
 In each case the derivative is manifestly positive for $e^{\sigma}>0$ (\code{d04}, $D=3,4,5$).
 \end{proof}
 
-The equilibrium of $F_E$ therefore relies on two choices that are not invariant: the sign $+TS$, which treats entropy as
-an energy cost rather than as an entropy, and the physical-time normalisation. In the invariant formulation of
-Principle~\ref{pr:P}, an equilibrium exists only because the entropy carries a non-zero conformal weight, and the
+The stationary point of $F_E$ therefore relies on two choices that are not invariant: the sign $+TS$, which treats entropy
+as an energy cost rather than as an entropy, and the physical-time normalisation. In the dimensionless formulation of
+Principle~\ref{pr:P}, a stationary point exists only because the entropy carries a non-zero conformal weight, and the
 resulting relation is Eq.~\eqref{eq:e2s}. A second, independent problem concerns the Bekenstein term: Casini's bound
 $\Delta S\le\Delta\langle K\rangle$ constrains vacuum-subtracted quantities~\cite{Casini2008}, whereas the full entanglement
 entropy is carried by the vacuum at zero energy.
@@ -364,13 +571,19 @@ entropy is carried by the vacuum at zero energy.
 %=====================================================================
 
 In unimodular gravity $\Lambda$ is conjugate to the four-volume. If spacetime volume counts discrete elements, as in causal
-set theory, Poisson fluctuations give $\delta\Lambda\sim1/\sqrt{N_{\rm vol}}$~\cite{Ahmed2004}. For a diamond of size $\ell$,
-$\sqrt{N_{\rm vol}}\sim(\ell/\ell_P)^{D/2}$ and $N_{\rm area}\sim(\ell/\ell_P)^{D-2}$. These coincide only in $D=4$
-(\code{d06}). In four dimensions, then, the fluctuation in the number of volume elements of a diamond equals its
-Bekenstein--Hawking entropy, which yields the same scaling $\rho_\Lambda\sim1/(G\ell^2)$ as Sec.~\ref{sec:consequences}.
-This is a candidate microscopic origin of Principle~\ref{pr:P}, which links volume and area entropy. We do not claim more:
-the exponent of the relation between $\sigma$ and $I$ then depends on the microscopic model (the fraction of active
-elements and of active links), and it is not fixed by this argument.
+set theory, Poisson fluctuations give $\delta\Lambda\sim\ell_P^{-2}/\sqrt{N_{\rm vol}}$ in Planck units,
+$\ell_P^2=G$~\cite{Ahmed2004}. For a diamond of size $\ell$, $\sqrt{N_{\rm vol}}\sim(\ell/\ell_P)^{D/2}$ and
+$N_{\rm area}\sim(\ell/\ell_P)^{D-2}$. The two exponents coincide only in $D=4$ (\code{d06}). In four dimensions, Poisson
+fluctuations in the number of spacetime elements thus scale with the same power of the diamond radius as the
+Bekenstein--Hawking entropy, and give the same scaling $\Lambda\sim1/\ell^2$ as Eq.~\eqref{eq:product}. The agreement is
+one of powers, not of numbers. For a flat diamond of radius $\ell$ and proper duration $2\ell$, with one element per Planck
+four-volume,
+\begin{equation}
+V_4=\frac{2\pi\ell^4}{3},\qquad \SBH=\frac{\pi\ell^2}{G},\qquad \frac{\sqrt{N_{\rm vol}}}{\SBH}=\sqrt{\frac{2}{3\pi}}\simeq0.461,
+\end{equation}
+and the coefficient changes with the definition of the elements. The coincidence of exponents is suggestive of a link
+between volume counting and area entropy, but it establishes neither a numerical equality nor a microscopic origin of
+Principle~\ref{pr:P}.
 
 %=====================================================================
 \section{What is derived, what is assumed}
@@ -379,46 +592,56 @@ elements and of active links), and it is not fixed by this argument.
 
 \begin{center}
 \small
-\begin{tabular}{p{0.28\textwidth}p{0.64\textwidth}}
+\begin{tabular}{p{0.20\textwidth}p{0.72\textwidth}}
 \toprule
-\textbf{Derived} & the identification of the free direction with $\Lambda$; the invariance of the modular functional; the
-weights $(D,1,0,D-2)$; the equilibrium theorem in trace form; the decoupling of radiation; the holographic scaling of
-$\rho_\Lambda$; $I=R\ell^2/[2(D^2-1)]$ under the trace of Einstein's equation; the horizon-scale equilibrium; the
-decomposition of $\Phi$ (Sec.~\ref{sec:principle}) into a relative entropy and two vacuum terms.\\
-\textbf{Assumed} & Principle~\ref{pr:P}; a physical ultraviolet regulator (weight $D-2$ of $\Sent$); the form \eqref{eq:K} of
-the modular Hamiltonian (exact for conformal theories, leading order otherwise).\\
-\textbf{Not controlled} & order-one coefficients at the horizon scale.\\
-\textbf{Not derived} & the Hawking and Unruh temperatures, which enter through the modular Hamiltonian
-(Bisognano--Wichmann~\cite{BW1975}, Hislop--Longo~\cite{HislopLongo1982}); the value of $I$.\\
+\textbf{Assumed} & Principle~\ref{pr:P}, that is: the vacuum term $K_\Lambda=2\pi\rho_\Lambda V_\zeta$ varied at fixed
+$\Lambda$ (H1); adiabatic transport of a classical perfect fluid, with the weighted energy of Eq.~\eqref{eq:K} used as a
+model for non-conformal matter and the entropy of matter neglected (H2); a pure area law with constant coefficient
+(H3); the flat-ball approximation (H4); the positive modular temperature and the sign of the entropy term.\\
+\textbf{Derived under these assumptions} & the ball moment and the weights $(D,1,0)$ and $D-2$; the stationarity condition
+in trace form; the absence of a radiation fluid; uniqueness and minimum for a pure vacuum; the second stationary point
+with dust; $I=R\ell^2/[2(D^2-1)]$ with the trace of Einstein's equation; the invariance of the relation under
+$(\Lambda,\ell)\to(\Lambda/b^2,b\ell)$; the decomposition \eqref{eq:relent}; the two stationary radii on de Sitter space.\\
+\textbf{Not controlled} & order-one coefficients at the curvature scale; the choice between variations A and B; the
+subleading terms of the entropy in Eq.~\eqref{eq:dS}.\\
+\textbf{Not derived} & the value of $\Lambda$; the value of $I$; the saturation of the horizon; the vacuum term from a
+gravitational action; the Hawking and Unruh temperatures, which enter through the modular Hamiltonian
+(Bisognano--Wichmann~\cite{BW1975}, Hislop--Longo~\cite{HislopLongo1982}).\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\paragraph{How the construction can fail.} (a) A computation of the entanglement saturation of a Hubble-sized diamond
-inconsistent with Eq.~\eqref{eq:IR} would refute it. (b) If the entanglement entropy relevant to the conformal mode had
-zero conformal weight, Principle~\ref{pr:P} would have no equilibrium at all (Proposition~\ref{prop:energy}(iii)).
-(c) In cosmology, Eq.~\eqref{eq:theorem} with $\ell=1/H$ gives $I=(1-3w_{\rm tot})/10$; a constant $I$ makes $\Lambda$ track
-$H^2$, which is excluded by data~\cite{darkclock}. The principle is predictive only together with a law for $I(t)$; this is
-the subject of a companion paper.
+\paragraph{How the construction can fail.} (a) A derivation of the energy of the vacuum on the family (i)--(iv) from a
+gravitational action, with boundary terms, that does not reproduce $K_\Lambda$ would remove (H1). (b) If the entanglement
+entropy relevant to the dilatation had zero conformal weight, Principle~\ref{pr:P} would have no stationary point at all
+(Proposition~\ref{prop:energy}(iii)). (c) A computation of the entanglement entropy of a diamond with $\ell\ll\Lds$ in a
+theory with known $\eta$ and $\Lambda$ would test Eq.~\eqref{eq:product} in the regime where it is controlled. (d) In
+cosmology the relation becomes predictive only together with an independent law for $I(t)$ (Sec.~\ref{sec:cosmo}).
 
 %=====================================================================
 \section{Conclusion}
 %=====================================================================
 
-The direction of the metric that thermodynamic derivations of gravity leave free is the zero mode of the conformal factor,
-equivalently the cosmological constant. Requiring the modular free energy of a causal diamond to be stationary under
-dilatations turns this freedom into a trace law: area-law entanglement balances the trace of the stress tensor, radiation
-drops out, the holographic scaling of the vacuum energy follows, and the entanglement saturation of a diamond becomes a
-measure of its curvature. The equilibrium exists only at the horizon scale, so the principle fixes $\Lambda$, not a local
-field. In terms of the conformal mode it reads $e^{2\sigma}=I$. The value of $\Lambda$ is then traded for the value of the
-entanglement saturation $I$ of the horizon, a quantity that is, at least in principle, computable from the field content.
+Thermodynamic derivations of gravity leave the cosmological constant free, and a homogeneous dilatation at fixed
+$\Lambda$ is the off-shell direction that probes the trace of the field equations. We have examined a functional whose
+stationarity along this direction gives a trace relation: under four explicit hypotheses, the area entropy balances the
+trace of the stress tensor weighted by the conformal Killing field, a radiation fluid does not contribute, and the ratio
+$I$ of a stationary diamond measures its curvature, $I=R\ell^2/[2(D^2-1)]$. For a pure vacuum the stationary point is a
+unique minimum.
+
+The relation constrains $\Lambda\ell^2$ and nothing else. It is controlled for $I\ll1$; at $I=1$ it reaches the curvature
+scale, where two variations that agree for small diamonds give $\ell=0.956\,\Lds$ and $\ell=0.877\,\Lds$ in
+four-dimensional de Sitter space, and neither places the stationary point on the horizon. The value of $\Lambda$ is not
+determined: it would require an independent length, or a law for the entanglement ratio $I$, together with a derivation
+of the vacuum term that is postulated here.
 
 \section*{Declarations}
 \paragraph{Funding} No funding was received for this work.
 \paragraph{Conflict of interest} The author declares no conflict of interest.
 \paragraph{Data availability} No data were generated or analysed in this study.
-\paragraph{Code availability} The symbolic derivations \code{d01}--\code{d06}, the regression tests and the figure script
-are available at \repo~\cite{repo} under the MIT licence.
+\paragraph{Code availability} The symbolic and numerical checks \code{d01}--\code{d08}, the regression tests and the
+figure script are available under the MIT licence~\cite{repo}. They verify the identities stated in the text
+under their hypotheses; they do not test the hypotheses.
 
 \begin{thebibliography}{99}
 \bibitem{Jacobson1995} T. Jacobson, \emph{Thermodynamics of spacetime: the Einstein equation of state}, Phys. Rev. Lett. 75 (1995) 1260 [gr-qc/9504004].
@@ -428,6 +651,8 @@ are available at \repo~\cite{repo} under the MIT licence.
 \bibitem{Unruh1989} W.~G. Unruh, \emph{A unimodular theory of canonical quantum gravity}, Phys. Rev. D 40 (1989) 1048.
 \bibitem{HislopLongo1982} P.~D. Hislop and R. Longo, \emph{Modular structure of the local algebras associated with the free massless scalar field theory}, Commun. Math. Phys. 84 (1982) 71.
 \bibitem{CHM2011} H. Casini, M. Huerta and R.~C. Myers, \emph{Towards a derivation of holographic entanglement entropy}, JHEP 05 (2011) 036 [arXiv:1102.0440].
+\bibitem{CGM2016} H. Casini, D.~A. Galante and R.~C. Myers, \emph{Comments on Jacobson's ``Entanglement equilibrium and the Einstein equation''}, JHEP 03 (2016) 194 [arXiv:1601.00528].
+\bibitem{Speranza2016} A.~J. Speranza, \emph{Entanglement entropy of excited states in conformal perturbation theory and the Einstein equation}, JHEP 04 (2016) 105 [arXiv:1602.01380].
 \bibitem{BW1975} J.~J. Bisognano and E.~H. Wichmann, \emph{On the duality condition for a Hermitian scalar field}, J. Math. Phys. 16 (1975) 985.
 \bibitem{BKLS1986} L. Bombelli, R.~K. Koul, J. Lee and R.~D. Sorkin, \emph{Quantum source of entropy for black holes}, Phys. Rev. D 34 (1986) 373.
 \bibitem{Srednicki1993} M. Srednicki, \emph{Entropy and area}, Phys. Rev. Lett. 71 (1993) 666 [hep-th/9303048].
@@ -438,8 +663,8 @@ are available at \repo~\cite{repo} under the MIT licence.
 \bibitem{CKN1999} A.~G. Cohen, D.~B. Kaplan and A.~E. Nelson, \emph{Effective field theory, black holes, and the cosmological constant}, Phys. Rev. Lett. 82 (1999) 4971 [hep-th/9803132].
 \bibitem{Li2004} M. Li, \emph{A model of holographic dark energy}, Phys. Lett. B 603 (2004) 1 [hep-th/0403127].
 \bibitem{Ahmed2004} M. Ahmed, S. Dodelson, P.~B. Greene and R. Sorkin, \emph{Everpresent $\Lambda$}, Phys. Rev. D 69 (2004) 103523 [astro-ph/0209274].
-\bibitem{darkclock} H. Hertault, \emph{The dark clock: the mimetic conformal mode as a unified dark sector}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24877864}{doi:10.5281/zenodo.24877864}.
+\bibitem{darkclock} H. Hertault, \emph{The dark clock: the mimetic conformal mode as a unified dark sector. Construction, confrontation with DESI DR2, and limits}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24877864}{doi:10.5281/zenodo.24877864}.
 \bibitem{paperII} H. Hertault, \emph{Closing the dark clock: an entanglement trace law for the mimetic potential, and a second-law test against DESI DR2}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24894299}{doi:10.5281/zenodo.24894299}.
-\bibitem{repo} H. Hertault, \emph{conformal-trace-equilibrium: symbolic derivations}, \repo{} (2026); paper archived at \href{https://doi.org/10.5281/zenodo.24891030}{doi:10.5281/zenodo.24891030}.
+\bibitem{repo} H. Hertault, \emph{conformal-trace-equilibrium: symbolic and numerical checks}, \repo{} (2026); paper archived at \href{https://doi.org/10.5281/zenodo.24891030}{doi:10.5281/zenodo.24891030}.
 \end{thebibliography}
 \end{document}

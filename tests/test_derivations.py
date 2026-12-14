@@ -1,4 +1,4 @@
-"""Run every symbolic derivation; each one asserts its own results.  pytest -q tests/"""
+"""Run every derivation script; each one asserts its own results.  pytest -q tests/"""
 import os, subprocess, sys, glob
 import pytest
 
