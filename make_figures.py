@@ -1,7 +1,7 @@
 """Figure 1 of the paper.
 (a) Phi/S_* = ((D-2)/D) x^D - x^(D-2), x = l/l_* (pure vacuum, exact area law, flat ball).
-(b) D = 4, time-symmetric slice of de Sitter space: ratio I = S_ent/S_BH required by stationarity as a function of l/L,
-    for the flat-ball formula and for the two variations of derivations/d08.
+(b) D = 4, de Sitter space: the ratio dK/dS_BH of a comoving ball in the flat and closed slicings (d10), the ratio
+    required when the edge is moved in the static patch (d08), and the Smarr ratio 2K/((D-2)S_BH) (d09), versus l/L.
 Output: figures/fig1_free_energy.{pdf,png}"""
 import os
 import numpy as np
@@ -33,19 +33,20 @@ J = th/2 - np.sin(2*th)/4
 xs = np.sin(th)
 IA = 2 - 6*J/(np.tan(th)*np.sin(th)**2)
 IB = -0.5 + 3*J/(2*np.sin(th)**3*np.cos(th))
-xf = np.linspace(0, 1.7, 200)
-ax[1].plot(xf, 0.4*xf**2, color=INK2, ls='--', lw=1.4, label='flat ball')
-ax[1].plot(xs, IA, color=S[0], label='A: homothety')
-ax[1].plot(xs, IB, color=S[1], label='B: edge moved')
+Ig = 1 - 3*J/(np.tan(th)*np.sin(th)**2)
+xf = np.linspace(0, 1.0, 200)
+ax[1].plot(xf, 0.4*xf**2, color=INK2, ls='--', lw=1.4, label='flat slicing')
+ax[1].plot(xs, IA, color=S[0], label='closed slicing')
+ax[1].plot(xs, IB, color=S[1], label='static patch')
+ax[1].plot(xs, Ig, color=S[2], ls='-.', lw=1.6, label='Smarr ratio')
 ax[1].axhline(1, color=INK2, lw=0.8, ls=':')
 ax[1].axvline(1, color=INK2, lw=0.8, ls=':')
-for xv, c in ((0.95598, S[0]), (0.87700, S[1]), (np.sqrt(2.5), INK2)):
-    ax[1].plot([xv], [1], marker='o', ms=4, color=c)
+for xv, yv, c in ((0.95598, 1, S[0]), (0.87700, 1, S[1]), (1.0, 0.4, INK2), (1.0, 1.0, S[2])):
+    ax[1].plot([xv], [yv], marker='o', ms=4, color=c)
 ax[1].text(1.02, 0.12, r'$\ell=L$', color=INK2, fontsize=8)
-ax[1].text(0.04, 1.06, r'$I=1$', color=INK2, fontsize=8)
-ax[1].set_xlim(0, 1.7); ax[1].set_ylim(0, 2.2)
-ax[1].set_xlabel(r'$\ell/L$'); ax[1].set_ylabel(r'$I$ at the stationary point')
-ax[1].legend(loc='upper left', fontsize=7, bbox_to_anchor=(0.0, 0.92))
+ax[1].set_xlim(0, 1.2); ax[1].set_ylim(0, 2.2)
+ax[1].set_xlabel(r'$\ell/L$'); ax[1].set_ylabel(r'ratio')
+ax[1].legend(loc='upper left', fontsize=7, bbox_to_anchor=(0.0, 0.95))
 ax[1].set_title('(b) de Sitter space, D = 4', fontsize=9, color=INK, loc='left')
 for ext in ('pdf', 'png'):
     fig.savefig(os.path.join(FIG, f'fig1_free_energy.{ext}'))
