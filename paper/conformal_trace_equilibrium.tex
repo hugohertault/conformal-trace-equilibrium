@@ -295,7 +295,9 @@ the left-hand side, the trace of Einstein's equation reads $(D-2)R=2D\Lambda-16\
 Eq.~\eqref{eq:flow} the vacuum is counted once, in $\Tr=T_{\rm m}-D\rho_\Lambda$.
 
 \emph{(iii) Radiation.} A component with $p=\rho/(D-1)$ that is separately conserved has a constant $K$ along the flow
-and does not contribute to $\mathcal I$. This is conditional on adiabatic transport, which the flow provides.
+and does not contribute to $\mathcal I$. This is conditional on adiabatic transport, which the flow provides. The statement concerns a classical
+traceless fluid; the trace anomaly of quantum conformal fields in a curved background is a separate contribution to
+$\Tr$, which enters Eq.~\eqref{eq:flow} like any other.
 
 \emph{(iv) The Hubble radius.} In four dimensions $R=6(\dot H+2H^2)$, and for $\ell=1/H$
 \begin{equation}
@@ -350,7 +352,9 @@ $S_0=\pi L^2/G$
 \mathcal I=2\,\frac{K_\Lambda}{\SBH}=2-\frac{6\cot\theta\,J(\theta)}{\sin^2\theta}
 \label{eq:dSclosed}
 \end{equation}
-(\code{d08}, \code{d10}). $\mathcal I$ increases from $\tfrac25(\ell/L)^2$ for small balls to $2$ on the horizon, and
+(\code{d08}, \code{d10}). At that moment $\dd K$ and $\dd\SBH$ both vanish with $\dd a$, and $\mathcal I$ is the ratio of
+their derivatives with respect to $a$, the limit of the ratio on the neighbouring slices; it coincides with the ratio
+obtained from a homothety of the slice at fixed $\Lambda$. $\mathcal I$ increases from $\tfrac25(\ell/L)^2$ for small balls to $2$ on the horizon, and
 equals $1$ at $\ell=0.956\,L$.
 
 \emph{The Smarr relation.} On the same slice, which is the maximal slice of the diamond, the Smarr
@@ -523,16 +527,21 @@ is an identity and involves no entanglement entropy.
 Hamiltonian of the ball at any size, and the first law of entanglement, $\delta S=\delta\langle K\rangle$, holds for small
 perturbations of the state~\cite{CHM2011,JacobsonVisser2019}. But conformal matter is traceless and does not contribute to
 $\dd K$ along the flow. The whole of $\mathcal I$ comes from the vacuum term and from matter with a trace, for which $K$
-is not established as a modular Hamiltonian. For cold matter in a ball much larger than its Compton wavelength, the
-modular weight is $2\pi(\ell-r)$: the bound $\Delta\langle K\rangle\le2\pi\int(\ell-r)\,T_{00}$ holds in any quantum field
-theory for an excitation at rest, and is saturated numerically for a free scalar, in flat and in de Sitter space~\cite{massive}. Since
-$\int_B(\ell-r)\,\dd V=V\ell/D$, this multiplies the dust term of $K$ by $(D+1)/D$, and the dust term still scales as
-$\rho_{\rm m}a^D\propto a$ along the flow. With the modular energy in place of the conformal Killing energy, the ratio at
-the Hubble radius in four dimensions becomes
+is not established as a modular Hamiltonian. For cold matter the conformal weight is not the relevant one. For an excitation
+created by a unitary localised near a point at distance $r$ from the centre of a ball much larger than its Compton
+wavelength, monotonicity of relative entropy gives $\Delta\langle K\rangle\le2\pi(\ell-r)\,E$ in any quantum field theory,
+and the bound is saturated numerically for a free scalar at rest, in flat and in de Sitter space~\cite{massive}. The
+bounds add for a statistical mixture of such excitations; for a coherent extended state they do not, and only
+$\Delta\langle K\rangle\le2\pi(\ell E-|M|)$ is established, with $M$ the first moment of the energy density. If comoving
+dust in the diamond of a Friedmann universe responds as an incoherent sum with the weight $2\pi(\ell-r)$, which has
+not been derived on an evolving background, then since $\int_B(\ell-r)\,\dd V=V\ell/D$ the dust term of $K$ is multiplied
+by $(D+1)/D$, it still scales as $\rho_{\rm m}a^D\propto a$ along the flow, and the ratio at the Hubble radius in four
+dimensions becomes
 \begin{equation}
 \mathcal I_H=\frac{1-3w_{\rm tot}}{10}+\frac{\Omega_{\rm m}}{40},
 \end{equation}
-where $\Omega_{\rm m}$ is the fraction of cold matter in the total density.
+where $\Omega_{\rm m}$ is the fraction of cold matter in the total density. The identity of Theorem~\ref{thm:flow} does
+not depend on this: it concerns the conformal Killing energy.
 
 \paragraph{A relative entropy.} Let $\sigma_\ell$ be the vacuum state of the ball and $\hat K$ its modular Hamiltonian
 with the vacuum value subtracted. For any state $\rho_\ell$,
